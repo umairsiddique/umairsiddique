@@ -58,13 +58,12 @@ This public repository owns two things:
   - About: `Founder & software engineer. Co-founder at Unlayer (YC W22), founder at Omsome. Building software for 20+ years.`
   - Avatar: `assets/profile-avatar.jpg` · Banner: `assets/banner-x-1500x500.jpg`
   - Social links: `umairsiddique.com`, GitHub, X, LinkedIn
-- **Hacker News:** `https://news.ycombinator.com/user?id=umairsiddique` (created Jun 2011)
+- **Hacker News:** `https://news.ycombinator.com/user?id=umairsiddique` (created Jun 2011; HN collapses single newlines, so use blank lines `\n\n` between paragraphs)
   - About:
     ```text
     Co-founder at Unlayer (YC W22) — https://unlayer.com
+
     Founder at Omsome — https://omsome.com
 
-    https://umairsiddique.com
-    https://github.com/umairsiddique
-    https://x.com/umairsiddique
+    https://umairsiddique.com · https://github.com/umairsiddique · https://x.com/umairsiddique
     ```

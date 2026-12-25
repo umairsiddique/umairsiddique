@@ -27,9 +27,10 @@ This public repository owns two things:
 - **Palette:** Warm Stone Paper Light (`#FAF9F7` canvas, `#161514` ink, `#8C643C` warm bronze accent) and Deep Charcoal Dark (`#11100F` canvas, `#F3F1ED` ink, `#C8A173` warm sand accent).
 - **Voice:** First-person, grounded, understated, zero hype, zero em-dash clutter.
 - **Personal Social Kit (`assets/` — outside `public/`, not served by Cloudflare):**
+  - `assets/profile-avatar.jpg` — Circular-crop profile photo (`1000×1000`, used on GitHub, X, LinkedIn, Reddit)
   - `assets/banner-master.jpg` — Untouched `16:9` master artwork (use as the single source for any future platform crops)
   - `assets/banner-linkedin-1584x396.jpg` — LinkedIn personal cover (`1584×396`, `4:1`)
-  - `assets/banner-x-1500x500.jpg` — X (`@umairsiddique`) header (`1500×500`, `3:1`)
+  - `assets/banner-x-1500x500.jpg` — X (`@umairsiddique`) & Reddit (`u/umairsiddique`) header (`1500×500`, `3:1`)
   - `assets/banner-youtube-2560x1440.jpg` — YouTube channel banner (`2560×1440`, `16:9`)
 - **Public Web Assets (`public/`):**
   - `public/umair-siddique.jpg` (`864×1152` portrait), `public/og.png` (`1200×630` Open Graph card), `public/favicon.svg` (Light/Dark adaptive `U.` monogram), `public/favicon.ico`, `public/apple-touch-icon.png`, `public/robots.txt`.
@@ -50,4 +51,20 @@ This public repository owns two things:
     ```
 - **LinkedIn:** `https://www.linkedin.com/in/umairsiddique`
   - Headline: `Co-founder, Unlayer (YC W22) · Founder, Omsome`
-  - Website: `https://umairsiddique.com`
+  - Industry: `Software Development` · Location: `Dubai, United Arab Emirates`
+  - Websites: `https://unlayer.com`, `https://omsome.com`, `https://umairsiddique.com`
+- **Reddit:** `https://www.reddit.com/user/umairsiddique` (`20-Year Club`, Feb 2006)
+  - Display name: `Umair Siddique`
+  - About: `Founder & software engineer. Co-founder at Unlayer (YC W22), founder at Omsome. Building software for 20+ years.`
+  - Avatar: `assets/profile-avatar.jpg` · Banner: `assets/banner-x-1500x500.jpg`
+  - Social links: `umairsiddique.com`, GitHub, X, LinkedIn
+- **Hacker News:** `https://news.ycombinator.com/user?id=umairsiddique` (created Jun 2011)
+  - About:
+    ```text
+    Co-founder at Unlayer (YC W22) — https://unlayer.com
+    Founder at Omsome — https://omsome.com
+
+    https://umairsiddique.com
+    https://github.com/umairsiddique
+    https://x.com/umairsiddique
+    ```

@@ -1,0 +1,129 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const profiles = [
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/umairsiddique' },
+  { label: 'X', href: 'https://x.com/umairsiddique' },
+  { label: 'GitHub', href: 'https://github.com/umairsiddique' },
+];
+
+const work = [
+  {
+    name: 'Unlayer',
+    href: 'https://unlayer.com',
+    role: 'Co-founder · YC W22',
+    current: true,
+    summary:
+      'Developer platform for embedding visual builders, AI workflows, templates, and content-creation APIs into apps. Backed by Y Combinator (W22), powering content creation inside more than 1,000 software platforms worldwide.',
+  },
+  {
+    name: 'Omsome',
+    href: 'https://omsome.com',
+    role: 'Founder',
+    current: true,
+    summary:
+      'Software for real work. Headquartered in Dubai, building independent software products and partnering with engineering teams to design, ship, and modernize theirs.',
+  },
+  {
+    name: 'Kwanso & Comrade Consulting',
+    href: undefined,
+    role: 'Earlier',
+    current: false,
+    summary:
+      'Earlier ventures in custom software product engineering and global contractor management.',
+  },
+];
+---
+
+<Layout>
+  <section class="hero" aria-labelledby="name-heading">
+    <figure class="portrait-frame">
+      <img
+        src="/umair-siddique.jpg"
+        alt="Portrait of Umair Siddique"
+        width="864"
+        height="1152"
+        loading="eager"
+        decoding="async"
+      />
+    </figure>
+
+    <div class="hero-identity">
+      <h1 id="name-heading" class="hero-name">
+        Umair Siddique<span class="hero-name-dot">.</span>
+      </h1>
+      <p class="hero-role">Co-founder, Unlayer (YC W22) &middot; Founder, Omsome</p>
+      <p class="hero-lead">
+        Designing and building software companies from the ground up.
+      </p>
+
+      <nav class="social-row" aria-label="Profiles">
+        {
+          profiles.map((item) => (
+            <a href={item.href} target="_blank" rel="noopener noreferrer" class="social-link">
+              <span>{item.label}</span>
+              <span class="arrow" aria-hidden="true">
+                &#8599;
+              </span>
+            </a>
+          ))
+        }
+      </nav>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="about-heading">
+    <h2 id="about-heading" class="section-label">About</h2>
+    <div class="bio-copy">
+      <p>
+        I have spent over two decades designing, engineering, and growing software companies. I
+        co-founded{' '}
+        <a href="https://unlayer.com" target="_blank" rel="noopener noreferrer" class="inline-link">
+          Unlayer
+        </a>{' '}
+        (Y&nbsp;Combinator&nbsp;W22), a content-creation developer platform used by software teams
+        worldwide, and founded{' '}
+        <a href="https://omsome.com" target="_blank" rel="noopener noreferrer" class="inline-link">
+          Omsome
+        </a>
+        , where we build our own software products and work alongside engineering teams on theirs.
+      </p>
+      <p>
+        Earlier, I built custom software at Kwanso and global contractor management at Comrade
+        Consulting. Even after all these years, this feels like the most exciting time yet to build.
+        Modern AI lets small, disciplined teams ship in weeks what once required entire
+        organizations.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="work-heading">
+    <h2 id="work-heading" class="section-label">Work</h2>
+    <ul class="ledger">
+      {
+        work.map((item) => (
+          <li class="ledger-item">
+            <div class="ledger-head">
+              <h3 class="ledger-title">
+                {item.href ? (
+                  <a href={item.href} target="_blank" rel="noopener noreferrer">
+                    <span>{item.name}</span>
+                    <span class="ext" aria-hidden="true">
+                      &#8599;
+                    </span>
+                  </a>
+                ) : (
+                  item.name
+                )}
+              </h3>
+              <span class:list={['ledger-meta', !item.current && 'ledger-meta--muted']}>
+                {item.role}
+              </span>
+            </div>
+            <p class="ledger-desc">{item.summary}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</Layout>

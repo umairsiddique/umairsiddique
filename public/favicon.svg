@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <style>
+    .bg { fill: #FAF9F7; }
+    .ring { stroke: #DFDBD2; }
+    .ink { fill: #161514; }
+    .dot { fill: #8C643C; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #141312; }
+      .ring { stroke: #2C2A27; }
+      .ink { fill: #F3F1ED; }
+      .dot { fill: #C8A173; }
+    }
+  </style>
+  <rect class="bg" width="64" height="64" rx="14" />
+  <rect class="ring" x="1" y="1" width="62" height="62" rx="13" stroke-width="1.5" />
+  <path class="ink" d="M18 19h5.6v16.4c0 5.5 3.1 8.6 7.8 8.6 4.7 0 7.8-3.1 7.8-8.6V19h5.6v16.7c0 8.5-5.3 13.5-13.4 13.5S18 44.2 18 35.7V19z" />
+  <circle class="dot" cx="49" cy="45.5" r="3.2" />
+</svg>

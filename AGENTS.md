@@ -27,6 +27,7 @@ This public repository owns two things:
 - **Palette:** Warm Stone Paper Light (`#FAF9F7` canvas, `#161514` ink, `#8C643C` warm bronze accent) and Deep Charcoal Dark (`#11100F` canvas, `#F3F1ED` ink, `#C8A173` warm sand accent).
 - **Voice:** First-person, grounded, understated, zero hype, zero em-dash clutter.
 - **Personal Social Kit (`assets/` — outside `public/`, not served by Cloudflare):**
+  - `assets/banner-master.jpg` — Untouched `16:9` master artwork (use as the single source for any future platform crops)
   - `assets/banner-linkedin-1584x396.jpg` — LinkedIn personal cover (`1584×396`, `4:1`)
   - `assets/banner-x-1500x500.jpg` — X (`@umairsiddique`) header (`1500×500`, `3:1`)
   - `assets/banner-youtube-2560x1440.jpg` — YouTube channel banner (`2560×1440`, `16:9`)

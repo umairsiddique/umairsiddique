@@ -9,6 +9,12 @@ This public repository owns two things:
 - **Zero-maintenance by design:** Keep the site single-page, company-level, and timeless. Do not add a blog, "Now" section, dynamic feeds, public email address, or individual product lists that go stale.
 - **Company-agnostic personal identity:** Umair is co-founder of Unlayer (YC W22) and founder of Omsome. Keep the visual palette, typography, and personal banners independent of any single company's brand.
 - **Public repo hygiene:** Never commit secrets, personal local paths, account IDs, or private repository details.
+- **Branch & PR Protection (Self-Verifiable):** Never push directly to `main` — open a branch and Pull Request (`main` auto-deploys `umairsiddique.com`). `main` (`~DEFAULT_BRANCH`) is protected by repo ruleset `main: protected, PR required` (`deletion`, `non_fast_forward`, `required_linear_history`, `pull_request` with `required_approving_review_count: 0`, `bypass_actors: []`). Verify with `gh api repos/umairsiddique/umairsiddique/rulesets`, or recreate if missing:
+  ```bash
+  gh api --method POST repos/umairsiddique/umairsiddique/rulesets --input - <<'EOF'
+  {"name":"main: protected, PR required","target":"branch","enforcement":"active","conditions":{"ref_name":{"include":["~DEFAULT_BRANCH"],"exclude":[]}},"rules":[{"type":"deletion"},{"type":"non_fast_forward"},{"type":"required_linear_history"},{"type":"pull_request","parameters":{"dismiss_stale_reviews_on_push":false,"require_code_owner_review":false,"require_last_push_approval":false,"required_approving_review_count":0,"required_review_thread_resolution":false}}],"bypass_actors":[]}
+  EOF
+  ```
 
 ## Stack & Commands
 

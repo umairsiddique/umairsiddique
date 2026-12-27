@@ -38,7 +38,8 @@ gh api /repos/umairsiddique/umairsiddique/rules/branches/main
 ## Visual & Editorial Conventions
 
 - **Palette:** Warm Stone Paper Light (`#FAF9F7` canvas, `#161514` ink, `#8C643C` warm bronze accent) and Deep Charcoal Dark (`#11100F` canvas, `#F3F1ED` ink, `#C8A173` warm sand accent).
-- **Voice:** First-person, grounded, understated, zero hype, zero em-dash clutter.
+- **Voice & US English:** First-person, grounded, understated, zero hype, zero em-dash clutter (`<= 2` per page). Use **US English** everywhere (`modernize`, `organizations`, `color`, `Month DD, YYYY` dates). Write prose in natural, complete sentences without clipped fragments, dangling possessives (like `"modernize theirs"`), filler adjectives (`focused`, `crisp`, `crafted`), or defensive `"independent"` framing; compact `Work` ledger summaries use parallel appositive descriptions.
+- **Venture Presentation:** Keep **Unlayer** and **Omsome** visually prominent. Present **Kwanso** (`https://kwanso.com`) and **Comrade Consulting** (`https://comradeconsulting.com`) neutrally as muted rows without role/timeline tags in `Work` and muted links (`.muted-link`) in `About`, avoiding `"Earlier"` labels that imply a fixed past/present affiliation boundary.
 - **Personal Social Kit (`assets/` — outside `public/`, not served by Cloudflare):**
   - `assets/profile-avatar.jpg` — Circular-crop profile photo (`1000×1000`, used on GitHub, X, LinkedIn, Reddit)
   - `assets/banner-master.jpg` — Untouched `16:9` master artwork (use as the single source for any future platform crops)

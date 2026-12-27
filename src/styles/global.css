@@ -270,6 +270,13 @@ main {
   color: var(--ink-secondary);
 }
 
+.bio-copy .bio-note {
+  margin-top: 4px;
+  padding-left: 16px;
+  border-left: 2px solid var(--accent);
+  color: var(--ink);
+}
+
 .inline-link {
   color: var(--ink);
   font-weight: 500;
@@ -281,6 +288,20 @@ main {
 }
 
 .inline-link:hover {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+}
+
+.muted-link {
+  color: var(--ink-secondary);
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  transition: color 150ms ease, text-decoration-color 150ms ease;
+}
+
+.muted-link:hover {
   color: var(--accent);
   text-decoration-color: var(--accent);
 }
@@ -325,6 +346,10 @@ main {
   color: var(--ink);
 }
 
+.ledger-title--muted {
+  color: var(--ink-secondary);
+}
+
 .ledger-title a {
   display: inline-flex;
   align-items: baseline;
@@ -354,10 +379,6 @@ main {
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--accent);
-}
-
-.ledger-meta--muted {
-  color: var(--ink-muted);
 }
 
 .ledger-desc {

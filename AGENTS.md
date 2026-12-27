@@ -42,6 +42,7 @@ gh api /repos/umairsiddique/umairsiddique/rules/branches/main
 - **Venture Presentation:** Keep **Unlayer** and **Omsome** visually prominent. Present **Kwanso** (`https://kwanso.com`) and **Comrade Consulting** (`https://comradeconsulting.com`) neutrally as muted rows without role/timeline tags in `Work` and muted links (`.muted-link`) in `About`, avoiding `"Earlier"` labels that imply a fixed past/present affiliation boundary.
 - **Personal Social Kit (`assets/` — outside `public/`, not served by Cloudflare):**
   - `assets/profile-avatar.jpg` — Circular-crop profile photo (`1000×1000`, used on GitHub, X, LinkedIn, Reddit)
+  - `assets/portrait-master.jpg` — Untouched full-quality `3:4` portrait master (`864×1152`, single source for future web/avatar re-exports)
   - `assets/banner-master.jpg` — Untouched `16:9` master artwork (use as the single source for any future platform crops)
   - `assets/banner-linkedin-1584x396.jpg` — LinkedIn personal cover (`1584×396`, `4:1`)
   - `assets/banner-x-1500x500.jpg` — X (`@umairsiddique`) & Reddit (`u/umairsiddique`) header (`1500×500`, `3:1`)

@@ -22,6 +22,19 @@ This public repository owns two things:
   pnpm preview    # preview built ./dist on :4330
   ```
 
+## Branch Protection & Ruleset
+
+This personal-account repository is outside any GitHub Enterprise and is not managed by Terraform. An active repository ruleset protects `main`:
+
+- **Repository ruleset (`main: protected, PR required`, `~DEFAULT_BRANCH`):** enforces `deletion`, `non_fast_forward`, `required_linear_history`, and `pull_request` (`0` approving reviews, no bypass actors).
+
+Always work on a dedicated branch and open a pull request (squash or rebase merge for linear history); never push directly to `main`. Self-verify:
+
+```bash
+gh api '/repos/umairsiddique/umairsiddique/rulesets?includes_parents=true'
+gh api /repos/umairsiddique/umairsiddique/rules/branches/main
+```
+
 ## Visual & Editorial Conventions
 
 - **Palette:** Warm Stone Paper Light (`#FAF9F7` canvas, `#161514` ink, `#8C643C` warm bronze accent) and Deep Charcoal Dark (`#11100F` canvas, `#F3F1ED` ink, `#C8A173` warm sand accent).

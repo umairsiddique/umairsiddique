@@ -14,7 +14,7 @@ const work = [
     role: 'Co-founder · YC W22',
     current: true,
     summary:
-      'Developer platform for embedding visual builders, AI workflows, templates, and content-creation APIs into apps. Backed by Y Combinator (W22), powering content creation inside more than 1,000 software platforms worldwide.',
+      'A developer platform for embedding visual editors, AI workflows, templates, and content APIs into software products, used inside more than 1,000 platforms worldwide.',
   },
   {
     name: 'Omsome',
@@ -22,15 +22,18 @@ const work = [
     role: 'Founder',
     current: true,
     summary:
-      'Software for real work. Headquartered in Dubai, building independent software products and partnering with engineering teams to design, ship, and modernize theirs.',
+      'Software for real work. Headquartered in Dubai, building our own software products and helping engineering teams ship new software and modernize existing systems.',
   },
   {
-    name: 'Kwanso & Comrade Consulting',
+    name: undefined,
     href: undefined,
-    role: 'Earlier',
+    role: 'Other ventures',
     current: false,
-    summary:
-      'Earlier ventures in custom software product engineering and global contractor management.',
+    links: [
+      { name: 'Kwanso', href: 'https://kwanso.com' },
+      { name: 'Comrade Consulting', href: 'https://comradeconsulting.com' },
+    ],
+    summary: 'Custom software product engineering and global contractor management.',
   },
 ];
 ---
@@ -86,13 +89,19 @@ const work = [
         <a href="https://omsome.com" target="_blank" rel="noopener noreferrer" class="inline-link">
           Omsome
         </a>
-        , where we build our own software products and work alongside engineering teams on theirs.
+        , where we build our own software products and help engineering teams build and modernize their systems.
       </p>
       <p>
-        Earlier, I built custom software at Kwanso and global contractor management at Comrade
-        Consulting. Even after all these years, this feels like the most exciting time yet to build.
-        Modern AI lets small, disciplined teams ship in weeks what once required entire
-        organizations.
+        Other ventures include custom software at{' '}
+        <a href="https://kwanso.com" target="_blank" rel="noopener noreferrer" class="muted-link">
+          Kwanso
+        </a>{' '}
+        and global contractor management at{' '}
+        <a href="https://comradeconsulting.com" target="_blank" rel="noopener noreferrer" class="muted-link">
+          Comrade Consulting
+        </a>
+        . Even after all these years, this feels like the most exciting time yet to build. Modern AI
+        lets small, disciplined teams ship in weeks what once required entire organizations.
       </p>
     </div>
   </section>
@@ -104,18 +113,32 @@ const work = [
         work.map((item) => (
           <li class="ledger-item">
             <div class="ledger-head">
-              <h3 class="ledger-title">
-                {item.href ? (
-                  <a href={item.href} target="_blank" rel="noopener noreferrer">
-                    <span>{item.name}</span>
-                    <span class="ext" aria-hidden="true">
-                      &#8599;
-                    </span>
+              {item.links ? (
+                <h3 class="ledger-title ledger-title--muted">
+                  <a href={item.links[0].href} target="_blank" rel="noopener noreferrer" class="muted-link">
+                    {item.links[0].name}
                   </a>
-                ) : (
-                  item.name
-                )}
-              </h3>
+                  <span class="ledger-sep" aria-hidden="true">
+                    &amp;
+                  </span>
+                  <a href={item.links[1].href} target="_blank" rel="noopener noreferrer" class="muted-link">
+                    {item.links[1].name}
+                  </a>
+                </h3>
+              ) : (
+                <h3 class="ledger-title">
+                  {item.href ? (
+                    <a href={item.href} target="_blank" rel="noopener noreferrer">
+                      <span>{item.name}</span>
+                      <span class="ext" aria-hidden="true">
+                        &#8599;
+                      </span>
+                    </a>
+                  ) : (
+                    item.name
+                  )}
+                </h3>
+              )}
               <span class:list={['ledger-meta', !item.current && 'ledger-meta--muted']}>
                 {item.role}
               </span>

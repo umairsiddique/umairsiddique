@@ -285,6 +285,20 @@ main {
   text-decoration-color: var(--accent);
 }
 
+.muted-link {
+  color: var(--ink-secondary);
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  transition: color 150ms ease, text-decoration-color 150ms ease;
+}
+
+.muted-link:hover {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+}
+
 /* Work ledger */
 .ledger {
   margin: 0;
@@ -323,6 +337,17 @@ main {
   font-size: 1.24rem;
   line-height: 1.25;
   color: var(--ink);
+}
+
+.ledger-title--muted {
+  color: var(--ink-secondary);
+}
+
+.ledger-sep {
+  margin-inline: 0.35em;
+  color: var(--ink-muted);
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
 }
 
 .ledger-title a {

@@ -270,6 +270,13 @@ main {
   color: var(--ink-secondary);
 }
 
+.bio-copy .bio-note {
+  margin-top: 4px;
+  padding-left: 16px;
+  border-left: 2px solid var(--accent);
+  color: var(--ink);
+}
+
 .inline-link {
   color: var(--ink);
   font-weight: 500;
@@ -343,13 +350,6 @@ main {
   color: var(--ink-secondary);
 }
 
-.ledger-sep {
-  margin-inline: 0.35em;
-  color: var(--ink-muted);
-  font-family: var(--font-sans);
-  font-size: 0.95rem;
-}
-
 .ledger-title a {
   display: inline-flex;
   align-items: baseline;
@@ -379,10 +379,6 @@ main {
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--accent);
-}
-
-.ledger-meta--muted {
-  color: var(--ink-muted);
 }
 
 .ledger-desc {

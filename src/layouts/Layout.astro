@@ -21,7 +21,7 @@ const {
 
 const siteOrigin = Astro.site ?? new URL('https://umairsiddique.com');
 const canonicalUrl = new URL(canonicalPath, siteOrigin).toString();
-const ogImageUrl = new URL('/og.png', siteOrigin).toString();
+const ogImageUrl = new URL('/og.png?v=2', siteOrigin).toString();
 
 const personSchema = {
   '@context': 'https://schema.org',

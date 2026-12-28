@@ -50,30 +50,37 @@ gh api /repos/umairsiddique/umairsiddique/rules/branches/main
   - `assets/banner-x-1500x500.jpg` — X (`@umairsiddique`), Gravatar header, and YC Bookface background (`1500×500`, `3:1`)
   - `assets/banner-reddit-1920x384.jpg` — Reddit (`u/umairsiddique`) profile banner (`1920×384`, `5:1`)
   - `assets/banner-youtube-2560x1440.jpg` — YouTube channel banner (`2560×1440`, `16:9`)
-  - **Banner Creation & Responsive Safe-Zone Rules:**
-    - Keep personal banners **zero-text, company-agnostic, continuous architectural photography** (`assets/banner-master.jpg`, Obsidian Ribbed Stone) cropped cleanly via `pnpm assets:build`. This avoids duplicating the bio directly underneath and survives every aspect ratio without clipping headlines or tying identity to one company.
+  - **Avatar, Banner, OG & Copy Creation Playbook (Reusable for Any Personal Profile):**
+    - **Avatar (`1000×1000`):** Export a zoomed-out `1:1` square (`assets/profile-avatar.jpg`) from the untouched `3:4` master (`assets/portrait-master.jpg`) with generous headroom and full shoulders so circular crops never clip ears or chin across platforms.
+    - **Banners (Zero-Text & Company-Agnostic):** Pick one continuous, zero-text architectural master (`assets/banner-master.jpg`, `16:9`, Obsidian Ribbed Stone) and crop every platform size deterministically via `pnpm assets:build`. Zero text prevents repeating the bio right underneath and survives every aspect ratio without clipping or tying identity to one company.
     - **LinkedIn personal banner (`1584×396`, `4:1`):** LinkedIn overlays the circular headshot on the bottom-left (`~25–30%` on wide desktop, up to `~35%` on narrow/mobile) and center-crops `~15%` off both left and right edges on mobile and compact sidebar cards. If ever replacing with text or focal subjects, keep essential content inside the clear center-right safe zone rather than hugging the edges.
     - **YC Bookface cover (`3:1` cropper):** Although the rendered header box appears wider (`~5.5:1`), Bookface's upload modal enforces an exact `3:1` crop frame (`468×156px`). Upload `assets/banner-x-1500x500.jpg` (fits edge-to-edge with zero horizontal crop), not the `4:1` LinkedIn file.
-    - **Upload & verification discipline:** Always reset platform upload crop zoom to `1×` (for example, X defaults to `5.26%` zoom → reset to `0%`/`1×`). Simulate and visually verify live rendered profiles across wide desktop, narrow tablet, compact sidebar, and mobile crops before committing or uploading.
+    - **Open Graph (`1200×630`):** Keep the bottom `~80px` clear of essential text for universal safe-zone compatibility (X title pills, mobile previews). Bump `?v=N` on `ogImageUrl` in `src/layouts/Layout.astro` whenever regenerating `public/og.png` via `pnpm assets:build -- --og`, and use a non-UTM param like `/?from=x` when pinning updated URLs on X (X strips `utm_*` params from its card cache key).
+    - **Copy Calibration:** Keep one consistent positioning line (`"Building software companies for over two decades."` / `"20+ years"` in tight bios) in US English with zero hype or defensive `"independent"` framing. Adapt length only to each platform's norm: ultra-short line on GitHub, 3-line bio on X, 3-paragraph About on LinkedIn, strictly company-agnostic line on Gravatar, concise YC-native bio on Bookface.
+    - **Upload & verification discipline:** Always reset platform upload crop zoom to `1×` (for example, X defaults to `5.26%` zoom → reset to `0%`/`1×`). Simulate and visually verify live rendered profiles across wide desktop, narrow tablet, compact sidebar, and mobile crops before committing or uploading, and reload every edited profile to confirm persistence.
 - **Public Web Assets (`public/`):**
   - `public/umair-siddique.jpg` (`864×1152` portrait), `public/og.png` (`1200×630` Open Graph card rendered from `assets/og.html` — bump `?v=N` on `ogImageUrl` in `src/layouts/Layout.astro` whenever updated), `public/favicon.svg` (Light/Dark adaptive pure-`<path>` Newsreader `U.` monogram), `public/favicon.ico`, `public/apple-touch-icon.png`, `public/robots.txt`.
 
-## Canonical External Profiles
+## Canonical External Profiles (Verification & Update Ledger)
+
+After any profile, avatar, banner, or copy update, reload the live page to confirm persistence and verify wide + narrow/mobile views.
 
 - **Website:** `https://umairsiddique.com`
   - **Cloudflare baseline:** `Always Use HTTPS` ON, 2 Redirect Rule templates (`Redirect from WWW to root` and `Redirect from HTTP to HTTPS`, both `301` with `Preserve query string`), and cookie-free **Cloudflare Web Analytics** (Automatic setup) enabled.
 - **GitHub:** `https://github.com/umairsiddique`
-  - Bio: `Founder & software engineer. Building software companies for 20+ years.`
-  - Company: `@unlayer @omsome` · Location: `Dubai, UAE`
+  - **Avatar:** `assets/profile-avatar.jpg` · **Profile README:** root `README.md`
+  - **Bio:** `Founder & software engineer. Building software companies for 20+ years.`
+  - **Company:** `@unlayer @omsome` · **Location:** `Dubai, UAE`
 - **X:** `https://x.com/umairsiddique`
-  - Bio:
+  - **Avatar:** `assets/profile-avatar.jpg` · **Header:** `assets/banner-x-1500x500.jpg` *(reset X's default `5.26%` crop zoom to `0%`/`1×`)*
+  - **Bio:**
     ```text
     Co-founder @unlayer (YC W22)
     Founder @omsomehq
 
     Building software for 20+ years.
     ```
-  - Pinned post *(use non-UTM `/?from=x` — X strips `utm_*` params when keying its card cache, and hides the trailing URL in the rendered post body)*:
+  - **Pinned post** *(use non-UTM `/?from=x` — X strips `utm_*` params when keying its card cache, and hides the trailing URL in the rendered post body)*:
     ```text
     After all these years in software, this feels like the most exciting time yet to build. Modern AI and coding agents let small, disciplined teams ship in weeks what once required entire organizations.
 
@@ -82,10 +89,11 @@ gh api /repos/umairsiddique/umairsiddique/rules/branches/main
     https://umairsiddique.com/?from=x
     ```
 - **LinkedIn:** `https://www.linkedin.com/in/umairsiddique`
-  - Headline: `Co-founder, Unlayer (YC W22) · Founder, Omsome`
-  - Industry: `Software Development` · Location: `Dubai, United Arab Emirates`
-  - Websites (Contact Info): `https://unlayer.com`, `https://omsome.com`, `https://umairsiddique.com`
-  - About (3 paragraphs, matching the personal site voice and ending with `"builders"`):
+  - **Avatar:** `assets/profile-avatar.jpg` · **Cover:** `assets/banner-linkedin-1584x396.jpg` *(zoom `1×`)*
+  - **Headline:** `Co-founder, Unlayer (YC W22) · Founder, Omsome`
+  - **Industry:** `Software Development` · **Location:** `Dubai, United Arab Emirates`
+  - **Websites (Contact Info):** `https://unlayer.com`, `https://omsome.com`, `https://umairsiddique.com`
+  - **About** *(3 paragraphs, matching the personal site voice and ending with `"builders"`)*:
     ```text
     I have spent over two decades designing, engineering, and growing software companies. I co-founded Unlayer (Y Combinator W22), a content-creation developer platform used by software teams worldwide, and founded Omsome, where we build our own software products and help engineering teams ship and modernize their systems.
 
@@ -93,21 +101,28 @@ gh api /repos/umairsiddique/umairsiddique/rules/branches/main
 
     After all these years in software, this feels like the most exciting time yet to build. Modern AI and coding agents let small, disciplined teams ship in weeks what once required entire organizations. That conviction shapes how I work: fewer layers, higher standards, and builders who own what reaches real users.
     ```
-  - Experience dates & order: **Omsome** (`Jun 2026 - Present` · *"Software for real work. Headquartered in Dubai, Omsome builds its own products and helps engineering teams ship new software and modernize existing systems."*), **Unlayer** (`Feb 2017 - Present`), **Comrade Consulting**, **Kwanso**.
+  - **Experience dates & order:** **Omsome** (`Jun 2026 - Present` · *"Software for real work. Headquartered in Dubai, Omsome builds its own products and helps engineering teams ship new software and modernize existing systems."*), **Unlayer** (`Feb 2017 - Present`), **Comrade Consulting**, **Kwanso**.
 - **Reddit:** `https://www.reddit.com/user/umairsiddique` (`20-Year Club`, Feb 2006)
-  - Display name: `Umair Siddique`
-  - About: `Founder & software engineer. Co-founder at Unlayer (YC W22), founder at Omsome. Building software for 20+ years.`
-  - Avatar: `assets/profile-avatar.jpg` · Banner: `assets/banner-reddit-1920x384.jpg`
-  - Social links: `umairsiddique.com`, GitHub, X, LinkedIn
-- **Gravatar:** `https://gravatar.com/umairsiddique`
-  - Strictly company-agnostic name, title, location, bio, and 4 verified links (`umairsiddique.com`, GitHub, X, LinkedIn)
-  - Avatar: `assets/profile-avatar.jpg` across all verified emails · Header: `assets/banner-x-1500x500.jpg`
+  - **Display name:** `Umair Siddique`
+  - **About:** `Founder & software engineer. Co-founder at Unlayer (YC W22), founder at Omsome. Building software for 20+ years.`
+  - **Avatar:** `assets/profile-avatar.jpg` · **Banner:** `assets/banner-reddit-1920x384.jpg`
+  - **Social links:** `umairsiddique.com`, GitHub, X, LinkedIn
+- **Gravatar:** `https://gravatar.com/umairsiddique` *(strictly company-agnostic)*
+  - **Avatar:** `assets/profile-avatar.jpg` (applied across all verified emails) · **Header:** `assets/banner-x-1500x500.jpg`
+  - **Name:** `Umair Siddique` · **Title:** `Founder & Software Engineer` · **Location:** `Dubai, UAE`
+  - **Bio:** `Founder and software engineer based in Dubai. Building software companies for over two decades.`
+  - **Links:** `Website` (`https://umairsiddique.com`), `GitHub`, `X`, `LinkedIn` · **Contact / Company:** hidden (blank)
 - **YC Bookface:** `https://bookface.ycombinator.com/user/118900`
-  - Concise YC-native bio, links, and `umair@unlayer.com` company email
-  - Avatar: `assets/profile-avatar.jpg` · Background: `assets/banner-x-1500x500.jpg` (exact `3:1` fit in Bookface's `468×156px` crop modal)
-  - Omsome uses stacked square logo; keep Unlayer Experience entry untouched
+  - **Avatar:** `assets/profile-avatar.jpg` · **Background:** `assets/banner-x-1500x500.jpg` *(exact `3:1` fit in Bookface's `468×156px` crop modal)*
+  - **Full name:** `Muhammad Umair Siddique` · **Preferred first name:** `Umair` · **Company email:** `umair@unlayer.com` · **Location:** `Dubai, United Arab Emirates` *(no street address; leave existing phone number untouched)*
+  - **Bio:**
+    ```text
+    Co-founder at Unlayer (YC W22), helping software teams embed visual builders and AI content workflows into their apps. Founder at Omsome. Building software for 20+ years.
+    ```
+  - **Experience:** Omsome uses the stacked square logo (`avatar-stacked-dark.png` from `omsome/omsome`); leave the auto-populated Unlayer entry untouched.
 - **Hacker News:** `https://news.ycombinator.com/user?id=umairsiddique` (created Jun 2011; HN collapses single newlines, so use blank lines `\n\n` between paragraphs)
-  - About:
+  - **Name:** `Umair Siddique`
+  - **About:**
     ```text
     Co-founder at Unlayer (YC W22) — https://unlayer.com
 
@@ -115,3 +130,5 @@ gh api /repos/umairsiddique/umairsiddique/rules/branches/main
 
     https://umairsiddique.com · https://github.com/umairsiddique · https://x.com/umairsiddique
     ```
+- **Google Accounts (personal & `umair@omsome.com`):**
+  - **Avatar:** `assets/profile-avatar.jpg` *(uploaded manually in Google Account settings; Workspace company logo lives in `omsome/omsome`)*

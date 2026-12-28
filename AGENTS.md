@@ -50,6 +50,11 @@ gh api /repos/umairsiddique/umairsiddique/rules/branches/main
   - `assets/banner-x-1500x500.jpg` — X (`@umairsiddique`), Gravatar header, and YC Bookface background (`1500×500`, `3:1`)
   - `assets/banner-reddit-1920x384.jpg` — Reddit (`u/umairsiddique`) profile banner (`1920×384`, `5:1`)
   - `assets/banner-youtube-2560x1440.jpg` — YouTube channel banner (`2560×1440`, `16:9`)
+  - **Banner Creation & Responsive Safe-Zone Rules:**
+    - Keep personal banners **zero-text, company-agnostic, continuous architectural photography** (`assets/banner-master.jpg`, Obsidian Ribbed Stone) cropped cleanly via `pnpm assets:build`. This avoids duplicating the bio directly underneath and survives every aspect ratio without clipping headlines or tying identity to one company.
+    - **LinkedIn personal banner (`1584×396`, `4:1`):** LinkedIn overlays the circular headshot on the bottom-left (`~25–30%` on wide desktop, up to `~35%` on narrow/mobile) and center-crops `~15%` off both left and right edges on mobile and compact sidebar cards. If ever replacing with text or focal subjects, keep essential content inside the clear center-right safe zone rather than hugging the edges.
+    - **YC Bookface cover (`3:1` cropper):** Although the rendered header box appears wider (`~5.5:1`), Bookface's upload modal enforces an exact `3:1` crop frame (`468×156px`). Upload `assets/banner-x-1500x500.jpg` (fits edge-to-edge with zero horizontal crop), not the `4:1` LinkedIn file.
+    - **Upload & verification discipline:** Always reset platform upload crop zoom to `1×` (for example, X defaults to `5.26%` zoom → reset to `0%`/`1×`). Simulate and visually verify live rendered profiles across wide desktop, narrow tablet, compact sidebar, and mobile crops before committing or uploading.
 - **Public Web Assets (`public/`):**
   - `public/umair-siddique.jpg` (`864×1152` portrait), `public/og.png` (`1200×630` Open Graph card rendered from `assets/og.html` — bump `?v=N` on `ogImageUrl` in `src/layouts/Layout.astro` whenever updated), `public/favicon.svg` (Light/Dark adaptive pure-`<path>` Newsreader `U.` monogram), `public/favicon.ico`, `public/apple-touch-icon.png`, `public/robots.txt`.
 
@@ -99,7 +104,7 @@ gh api /repos/umairsiddique/umairsiddique/rules/branches/main
   - Avatar: `assets/profile-avatar.jpg` across all verified emails · Header: `assets/banner-x-1500x500.jpg`
 - **YC Bookface:** `https://bookface.ycombinator.com/user/118900`
   - Concise YC-native bio, links, and `umair@unlayer.com` company email
-  - Avatar: `assets/profile-avatar.jpg` · Background: `assets/banner-x-1500x500.jpg`
+  - Avatar: `assets/profile-avatar.jpg` · Background: `assets/banner-x-1500x500.jpg` (exact `3:1` fit in Bookface's `468×156px` crop modal)
   - Omsome uses stacked square logo; keep Unlayer Experience entry untouched
 - **Hacker News:** `https://news.ycombinator.com/user?id=umairsiddique` (created Jun 2011; HN collapses single newlines, so use blank lines `\n\n` between paragraphs)
   - About:

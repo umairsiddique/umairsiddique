@@ -16,10 +16,11 @@ This public repository owns two things:
 - **Theme:** Zero-FOUC inline script in `src/layouts/Layout.astro` defaulting to `system`, synced with the 3-icon `System · Light · Dark` segmented pill in the footer.
 - **Commands:**
   ```bash
-  pnpm dev        # local dev server on :4330
-  pnpm typecheck  # strict astro check (must exit 0 with 0 errors/warnings)
-  pnpm build      # outputs static site to ./dist
-  pnpm preview    # preview built ./dist on :4330
+  pnpm dev          # local dev server on :4330
+  pnpm typecheck    # strict astro check (must exit 0 with 0 errors/warnings)
+  pnpm build        # outputs static site to ./dist
+  pnpm preview      # preview built ./dist on :4330
+  pnpm assets:build # re-crop personal banners from assets/banner-master.jpg (add -- --og to rebuild public/og.png)
   ```
 
 ## Branch Protection & Ruleset
@@ -44,9 +45,10 @@ gh api /repos/umairsiddique/umairsiddique/rules/branches/main
   - `assets/og.html` — Reproducible `1200×630` Open Graph card template (full-bleed `440px` left portrait, Newsreader/Inter/IBM Plex Mono, `"Building software companies for over two decades."`, clean bottom edge for universal safe-zone compatibility; uses relative `../node_modules/@fontsource*` and `../public/umair-siddique.jpg` paths; kept outside `public/`)
   - `assets/profile-avatar.jpg` — Curated zoomed-out circular-crop profile photo (`1000×1000`, used on GitHub, X, LinkedIn, Reddit)
   - `assets/portrait-master.jpg` — Untouched full-quality `3:4` portrait master (`864×1152`, single source for future web/avatar re-exports)
-  - `assets/banner-master.jpg` — Untouched `16:9` master artwork (use as the single source for any future platform crops)
+  - `assets/banner-master.jpg` — Untouched `16:9` Obsidian Ribbed Stone master artwork (single source for all platform crops via `pnpm assets:build`)
   - `assets/banner-linkedin-1584x396.jpg` — LinkedIn personal cover (`1584×396`, `4:1`)
-  - `assets/banner-x-1500x500.jpg` — X (`@umairsiddique`) & Reddit (`u/umairsiddique`) header (`1500×500`, `3:1`)
+  - `assets/banner-x-1500x500.jpg` — X (`@umairsiddique`), Gravatar header, and YC Bookface background (`1500×500`, `3:1`)
+  - `assets/banner-reddit-1920x384.jpg` — Reddit (`u/umairsiddique`) profile banner (`1920×384`, `5:1`)
   - `assets/banner-youtube-2560x1440.jpg` — YouTube channel banner (`2560×1440`, `16:9`)
 - **Public Web Assets (`public/`):**
   - `public/umair-siddique.jpg` (`864×1152` portrait), `public/og.png` (`1200×630` Open Graph card rendered from `assets/og.html` — bump `?v=N` on `ogImageUrl` in `src/layouts/Layout.astro` whenever updated), `public/favicon.svg` (Light/Dark adaptive pure-`<path>` Newsreader `U.` monogram), `public/favicon.ico`, `public/apple-touch-icon.png`, `public/robots.txt`.
@@ -90,8 +92,15 @@ gh api /repos/umairsiddique/umairsiddique/rules/branches/main
 - **Reddit:** `https://www.reddit.com/user/umairsiddique` (`20-Year Club`, Feb 2006)
   - Display name: `Umair Siddique`
   - About: `Founder & software engineer. Co-founder at Unlayer (YC W22), founder at Omsome. Building software for 20+ years.`
-  - Avatar: `assets/profile-avatar.jpg` · Banner: `assets/banner-x-1500x500.jpg`
+  - Avatar: `assets/profile-avatar.jpg` · Banner: `assets/banner-reddit-1920x384.jpg`
   - Social links: `umairsiddique.com`, GitHub, X, LinkedIn
+- **Gravatar:** `https://gravatar.com/umairsiddique`
+  - Strictly company-agnostic name, title, location, bio, and 4 verified links (`umairsiddique.com`, GitHub, X, LinkedIn)
+  - Avatar: `assets/profile-avatar.jpg` across all verified emails · Header: `assets/banner-x-1500x500.jpg`
+- **YC Bookface:** `https://bookface.ycombinator.com/user/118900`
+  - Concise YC-native bio, links, and `umair@unlayer.com` company email
+  - Avatar: `assets/profile-avatar.jpg` · Background: `assets/banner-x-1500x500.jpg`
+  - Omsome uses stacked square logo; keep Unlayer Experience entry untouched
 - **Hacker News:** `https://news.ycombinator.com/user?id=umairsiddique` (created Jun 2011; HN collapses single newlines, so use blank lines `\n\n` between paragraphs)
   - About:
     ```text

@@ -10,7 +10,8 @@
     "dev": "astro dev --port 4330",
     "build": "astro build",
     "preview": "astro preview --port 4330",
-    "typecheck": "astro check"
+    "typecheck": "astro check",
+    "assets:build": "node scripts/build-assets.mjs"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.2.5",

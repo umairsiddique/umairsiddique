@@ -21,12 +21,16 @@ const {
 
 const siteOrigin = Astro.site ?? new URL('https://umairsiddique.com');
 const canonicalUrl = new URL(canonicalPath, siteOrigin).toString();
-const ogImageUrl = new URL('/og.png?v=2', siteOrigin).toString();
+const ogImageUrl = new URL('/og.png?v=3', siteOrigin).toString();
 
 const personSchema = {
   '@context': 'https://schema.org',
   '@type': 'Person',
+  '@id': 'https://umairsiddique.com/#person',
   name: 'Umair Siddique',
+  alternateName: 'Muhammad Umair Siddique',
+  givenName: 'Muhammad Umair',
+  familyName: 'Siddique',
   url: 'https://umairsiddique.com',
   image: 'https://umairsiddique.com/umair-siddique.jpg',
   jobTitle: 'Founder & Software Engineer',
@@ -34,6 +38,20 @@ const personSchema = {
     '@type': 'Place',
     name: 'Dubai, United Arab Emirates',
   },
+  worksFor: [
+    {
+      '@type': 'Organization',
+      name: 'Unlayer',
+      url: 'https://unlayer.com',
+    },
+    {
+      '@type': 'Organization',
+      '@id': 'https://omsome.com/#organization',
+      name: 'Omsome',
+      legalName: 'OMSOME L.L.C-FZ',
+      url: 'https://omsome.com',
+    },
+  ],
   affiliation: [
     {
       '@type': 'Organization',
@@ -42,7 +60,9 @@ const personSchema = {
     },
     {
       '@type': 'Organization',
+      '@id': 'https://omsome.com/#organization',
       name: 'Omsome',
+      legalName: 'OMSOME L.L.C-FZ',
       url: 'https://omsome.com',
     },
   ],
@@ -50,6 +70,10 @@ const personSchema = {
     'https://www.linkedin.com/in/umairsiddique',
     'https://x.com/umairsiddique',
     'https://github.com/umairsiddique',
+    'https://gravatar.com/umairsiddique',
+    'https://news.ycombinator.com/user?id=umairsiddique',
+    'https://www.reddit.com/user/umairsiddique',
+    'https://omsome.com/company',
   ],
 };
 ---
@@ -71,6 +95,9 @@ const personSchema = {
     <meta name="theme-color" content="#11100F" media="(prefers-color-scheme: dark)" />
 
     <meta property="og:type" content="profile" />
+    <meta property="profile:first_name" content="Muhammad Umair" />
+    <meta property="profile:last_name" content="Siddique" />
+    <meta property="profile:username" content="umairsiddique" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
@@ -151,9 +178,9 @@ const personSchema = {
 
         <div class="footer-right">
           <nav class="footer-links" aria-label="Social links">
-            <a href="https://www.linkedin.com/in/umairsiddique" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-            <a href="https://x.com/umairsiddique" target="_blank" rel="noopener noreferrer">X</a>
-            <a href="https://github.com/umairsiddique" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://www.linkedin.com/in/umairsiddique" target="_blank" rel="me noopener noreferrer">LinkedIn</a>
+            <a href="https://x.com/umairsiddique" target="_blank" rel="me noopener noreferrer">X</a>
+            <a href="https://github.com/umairsiddique" target="_blank" rel="me noopener noreferrer">GitHub</a>
           </nav>
 
           <div class="theme-pill" role="group" aria-label="Color theme">

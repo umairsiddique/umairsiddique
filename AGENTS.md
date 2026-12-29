@@ -59,7 +59,7 @@ gh api /repos/umairsiddique/umairsiddique/rules/branches/main
     - **Copy Calibration:** Keep one consistent positioning line (`"Building software companies for over two decades."` / `"20+ years"` in tight bios) in US English with zero hype or defensive `"independent"` framing. Adapt length only to each platform's norm: ultra-short line on GitHub, 3-line bio on X, 3-paragraph About on LinkedIn, strictly company-agnostic line on Gravatar, concise YC-native bio on Bookface.
     - **Upload & verification discipline:** Always reset platform upload crop zoom to `1×` (for example, X defaults to `5.26%` zoom → reset to `0%`/`1×`). Simulate and visually verify live rendered profiles across wide desktop, narrow tablet, compact sidebar, and mobile crops before committing or uploading, and reload every edited profile to confirm persistence.
 - **Public Web Assets (`public/`):**
-  - `public/umair-siddique.jpg` (`864×1152` portrait), `public/og.png` (`1200×630` Open Graph card rendered from `assets/og.html` — bump `?v=N` on `ogImageUrl` in `src/layouts/Layout.astro` whenever updated), `public/favicon.svg` (Light/Dark adaptive pure-`<path>` Newsreader `U.` monogram), `public/favicon.ico`, `public/apple-touch-icon.png`, `public/robots.txt`.
+  - `public/umair-siddique.jpg` (`864×1152` portrait), `public/og.png` (`1200×630` Open Graph card rendered from `assets/og.html` — bump `?v=N` on `ogImageUrl` in `src/layouts/Layout.astro` whenever updated), `public/favicon.svg` (Light/Dark adaptive pure-`<path>` Newsreader `U.` monogram), `public/favicon.ico`, `public/apple-touch-icon.png`, `public/robots.txt`, `public/sitemap.xml`, `public/llms.txt`.
 
 ## Canonical External Profiles (Verification & Update Ledger)
 

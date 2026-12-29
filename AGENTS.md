@@ -66,7 +66,7 @@ gh api /repos/umairsiddique/umairsiddique/rules/branches/main
 After any profile, avatar, banner, or copy update, reload the live page to confirm persistence and verify wide + narrow/mobile views.
 
 - **Website:** `https://umairsiddique.com`
-  - **Cloudflare baseline:** `Always Use HTTPS` ON, 2 Redirect Rule templates (`Redirect from WWW to root` and `Redirect from HTTP to HTTPS`, both `301` with `Preserve query string`), and cookie-free **Cloudflare Web Analytics** (Automatic setup) enabled.
+  - **Cloudflare & Search baseline:** `Always Use HTTPS` ON, 2 Redirect Rule templates (`Redirect from WWW to root` and `Redirect from HTTP to HTTPS`, both `301` with `Preserve query string`), cookie-free **Cloudflare Web Analytics** (Automatic edge injection — do not add a manual script tag to `Layout.astro`), anti-spoofing no-mail DNS (`v=spf1 -all`, `_dmarc` `p=reject; sp=reject; adkim=s; aspf=s;`, null `MX 0 .`), and live **Google Search Console** TXT verification.
 - **GitHub:** `https://github.com/umairsiddique`
   - **Avatar:** `assets/profile-avatar.jpg` · **Profile README:** root `README.md`
   - **Bio:** `Founder & software engineer. Building software companies for 20+ years.`

@@ -7,7 +7,7 @@ Official name: Muhammad Umair Siddique (first name: Muhammad Umair, last name: S
 ## Primary Ventures
 
 - [Unlayer](https://unlayer.com): Co-founder (Y Combinator W22). Developer platform for embedding visual builders, AI workflows, templates, and content APIs into software products.
-- [Omsome](https://omsome.com): Founder (`OMSOME L.L.C-FZ`, headquartered in Dubai, UAE). Software company building its own products and helping engineering teams ship new software and modernize existing systems. Company details: [omsome.com/company](https://omsome.com/company).
+- [Omsome](https://omsome.com): Founder (`OMSOME L.L.C-FZ`, headquartered in Dubai, UAE). Software company building software products for developers and modern teams. Company details: [omsome.com/company](https://omsome.com/company).
 
 ## Other Ventures
 

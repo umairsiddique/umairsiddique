@@ -55,11 +55,11 @@ gh api /repos/umairsiddique/umairsiddique/rules/branches/main
     - **Banners (Zero-Text & Company-Agnostic):** Pick one continuous, zero-text architectural master (`assets/banner-master.jpg`, `16:9`, Obsidian Ribbed Stone) and crop every platform size deterministically via `pnpm assets:build`. Zero text prevents repeating the bio right underneath and survives every aspect ratio without clipping or tying identity to one company.
     - **LinkedIn personal banner (`1584×396`, `4:1`):** LinkedIn overlays the circular headshot on the bottom-left (`~25–30%` on wide desktop, up to `~35%` on narrow/mobile) and center-crops `~15%` off both left and right edges on mobile and compact sidebar cards. If ever replacing with text or focal subjects, keep essential content inside the clear center-right safe zone rather than hugging the edges.
     - **YC Bookface cover (`3:1` cropper):** Although the rendered header box appears wider (`~5.5:1`), Bookface's upload modal enforces an exact `3:1` crop frame (`468×156px`). Upload `assets/banner-x-1500x500.jpg` (fits edge-to-edge with zero horizontal crop), not the `4:1` LinkedIn file.
-    - **Open Graph (`1200×630`):** Keep the bottom `~80px` clear of essential text for universal safe-zone compatibility (X title pills, mobile previews). Bump `?v=N` on `ogImageUrl` in `src/layouts/Layout.astro` whenever regenerating `public/og.png` via `pnpm assets:build -- --og`, and use a non-UTM param like `/?from=x` when pinning updated URLs on X (X strips `utm_*` params from its card cache key).
+    - **Open Graph (`1200×630`):** Keep the bottom `~80px` clear of essential text for universal safe-zone compatibility (X title pills, mobile previews). `astro.config.mjs` automatically appends a build-time 8-char SHA-256 hash (`?v=<hash>`) to `ogImageUrl` in `src/layouts/Layout.astro` whenever `public/og.png` changes via `pnpm assets:build -- --og` (never maintain manual `?v=N` bumps). Use a non-UTM param like `/?from=x` (or `/?v=YYYYMMDD` if refreshing an already-scraped URL) when pinning updated links on X.
     - **Copy Calibration:** Keep one consistent positioning line (`"Building software companies for over two decades."` / `"20+ years"` in tight bios) in US English with zero hype or defensive `"independent"` framing. Adapt length only to each platform's norm: ultra-short line on GitHub, 3-line bio on X, 3-paragraph About on LinkedIn, strictly company-agnostic line on Gravatar, concise YC-native bio on Bookface.
     - **Upload & verification discipline:** Always reset platform upload crop zoom to `1×` (for example, X defaults to `5.26%` zoom → reset to `0%`/`1×`). Simulate and visually verify live rendered profiles across wide desktop, narrow tablet, compact sidebar, and mobile crops before committing or uploading, and reload every edited profile to confirm persistence.
 - **Public Web Assets (`public/`):**
-  - `public/umair-siddique.jpg` (`864×1152` portrait), `public/og.png` (`1200×630` Open Graph card rendered from `assets/og.html` — bump `?v=N` on `ogImageUrl` in `src/layouts/Layout.astro` whenever updated), `public/favicon.svg` (Light/Dark adaptive pure-`<path>` Newsreader `U.` monogram), `public/favicon.ico`, `public/apple-touch-icon.png`, `public/robots.txt`, `public/sitemap.xml`, `public/llms.txt`.
+  - `public/umair-siddique.jpg` (`864×1152` portrait), `public/og.png` (`1200×630` Open Graph card rendered from `assets/og.html`, automatically SHA-256 hashed at build time in `astro.config.mjs`), `public/favicon.svg` (Light/Dark adaptive pure-`<path>` Newsreader `U.` monogram), `public/favicon.ico`, `public/apple-touch-icon.png`, `public/robots.txt`, `public/sitemap.xml`, `public/llms.txt`.
 
 ## Canonical External Profiles (Verification & Update Ledger)
 
@@ -95,13 +95,13 @@ After any profile, avatar, banner, or copy update, reload the live page to confi
   - **Websites (Contact Info):** `https://unlayer.com`, `https://omsome.com`, `https://umairsiddique.com`
   - **About** *(3 paragraphs, matching the personal site voice and ending with `"builders"`)*:
     ```text
-    I have spent over two decades designing, engineering, and growing software companies. I co-founded Unlayer (Y Combinator W22), a content-creation developer platform used by software teams worldwide, and founded Omsome, where we build our own software products and help engineering teams ship and modernize their systems.
+    I have spent over two decades designing, engineering, and growing software companies. I co-founded Unlayer (Y Combinator W22), a content-creation developer platform used by software teams worldwide, and founded Omsome, where we build software products for developers and modern teams.
 
     My other ventures include custom software development at Kwanso and global contractor management at Comrade Consulting.
 
     After all these years in software, this feels like the most exciting time yet to build. Modern AI and coding agents let small, disciplined teams ship in weeks what once required entire organizations. That conviction shapes how I work: fewer layers, higher standards, and builders who own what reaches real users.
     ```
-  - **Experience dates & order:** **Omsome** (`Jun 2026 - Present` · *"Software for real work. Headquartered in Dubai, Omsome builds its own products and helps engineering teams ship new software and modernize existing systems."*), **Unlayer** (`Feb 2017 - Present`), **Comrade Consulting**, **Kwanso**.
+  - **Experience dates & order:** **Omsome** (`Jun 2026 - Present` · *"Software for real work. Headquartered in Dubai, Omsome builds software products for developers and modern teams."*), **Unlayer** (`Feb 2017 - Present`), **Comrade Consulting**, **Kwanso**.
 - **Reddit:** `https://www.reddit.com/user/umairsiddique` (`20-Year Club`, Feb 2006)
   - **Display name:** `Umair Siddique`
   - **About:** `Founder & software engineer. Co-founder at Unlayer (YC W22), founder at Omsome. Building software for 20+ years.`

@@ -102,6 +102,11 @@ After any profile, avatar, banner, or copy update, reload the live page to confi
     After all these years in software, this feels like the most exciting time yet to build. Modern AI and coding agents let small, disciplined teams ship in weeks what once required entire organizations. That conviction shapes how I work: fewer layers, higher standards, and builders who own what reaches real users.
     ```
   - **Experience dates & order:** **Omsome** (`Jun 2026 - Present` · *"Software for real work. Headquartered in Dubai, Omsome builds software products for developers and modern teams."*), **Unlayer** (`Feb 2017 - Present`), **Comrade Consulting**, **Kwanso**.
+- **YouTube:** `https://www.youtube.com/@UmairSiddique`
+  - **Avatar:** `assets/profile-avatar.jpg` · **Banner:** `assets/banner-youtube-2560x1440.jpg`
+  - **Name:** `Umair Siddique` · **Handle:** `@UmairSiddique` · **Contact email:** blank (no public email)
+  - **Description:** `Founder & software engineer. Co-founder at Unlayer (YC W22), founder at Omsome. Building software companies for over two decades.`
+  - **Links:** `Website` (`https://umairsiddique.com`), `GitHub` (`https://github.com/umairsiddique`), `X` (`https://x.com/umairsiddique`), `LinkedIn` (`https://www.linkedin.com/in/umairsiddique`)
 - **Reddit:** `https://www.reddit.com/user/umairsiddique` (`20-Year Club`, Feb 2006)
   - **Display name:** `Umair Siddique`
   - **About:** `Founder & software engineer. Co-founder at Unlayer (YC W22), founder at Omsome. Building software for 20+ years.`
